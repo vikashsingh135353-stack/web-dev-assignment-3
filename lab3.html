@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional & Responsive Portfolio</title>
+    <!-- Using a clean, modern font (Inter) for sophisticated typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- 
+        ========================================
+        INTERNAL CSS: AESTHETICS, FLEXBOX, GRID, ANIMATION
+        ========================================
+    -->
+    <style>
+        /* ---------------------------------------------------- */
+        /* 1. ROOT DEFINITIONS, RELATIVE UNITS & GLOBAL RESET */
+        /* ---------------------------------------------------- */
+
+        :root {
+            font-size: 16px; 
+            /* Dark Theme Palette */
+            --bg-color: #1f2937; /* Dark Slate */
+            --card-color: #2a3443;
+            --primary-color: #10b981; /* Emerald Green (Vibrant Accent) */
+            --secondary-color: #f9fafb; /* Light Text */
+            --text-muted: #9ca3af; /* Muted Gray */
+            --header-height: 4.5rem; /* rem for header consistency */
+            --padding-section: 12vh 8vw; /* vw/vh for scalable section padding */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            padding: var(--padding-section); 
+            min-height: 80vh;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 1.5rem; 
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em; /* Subtle tightening for professional look */
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 4rem;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 2. HEADER & NAVIGATION (FLEXBOX) */
+        /* ---------------------------------------------------- */
+
+        header {
+            display: flex; /* Flexbox */
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(31, 41, 55, 0.95); /* Semi-transparent dark */
+            padding: 1rem 5vw;
+            height: var(--header-height);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 0.1rem;
+        }
+
+        nav a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 1rem;
+            /* TRANSITION for smooth hover effect */
+            transition: color 0.3s ease-out, transform 0.3s ease-out;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px); /* CSS TRANSFORM */
+        }
+
+        /* ---------------------------------------------------- */
+        /* 3. HERO SECTION (FLEXBOX, ANIMATION & TRANSFORM) */
+        /* ---------------------------------------------------- */
+
+        .hero-section {
+            display: flex; /* Flexbox */
+            flex-direction: column; /* Mobile-First: stack vertically */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: calc(var(--header-height) + 10vh); /* Push down past header */
+        }
+
+        .hero-text {
+            max-width: 100%;
+            padding-bottom: 3rem;
+        }
+        
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem; /* Mobile font size (Relative Unit) */
+        }
+        
+        .hero-image-container {
+            max-width: 100%; 
+            perspective: 1000px; /* Enable 3D perspective for child */
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-container:hover {
+             transform: translateY(-0.5rem);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: auto;
+            border-radius: 50%;
+            max-width: 350px;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.2); /* Subtle glow effect */
+            /* TRANSITION for subtle color/shadow change on hover */
+            transition: box-shadow 0.5s ease;
+        }
+        
+        /* BUTTON STYLES */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2.5rem; /* rem for size */
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0d9488; 
+            transform: translateY(-2px); /* CSS TRANSFORM */
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        /* KEYFRAME ANIMATION for Hero Text */
+        @keyframes subtle-glow {
+            0%   { text-shadow: 0 0 5px var(--primary-color); }
+            50%  { text-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color); }
+            100% { text-shadow: 0 0 5px var(--primary-color); }
+        }
+
+        .animated-text {
+            color: var(--primary-color);
+            animation: subtle-glow 3s infinite alternate ease-in-out; /* KEYFRAME ANIMATION */
+            font-weight: 800;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 4. SKILLS SECTION (CSS GRID) */
+        /* ---------------------------------------------------- */
+        
+        #skills {
+            background-color: var(--card-color);
+        }
+
+        .skills-grid {
+            /* Robust CSS Grid with auto-fit and minmax for flexible responsiveness */
+            display: grid; /* CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); 
+            gap: 2.5rem;
+            max-width: 90vw;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background-color: var(--bg-color);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            border-left: 3px solid var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Deep shadow for depth */
+            /* TRANSITION for hover effect */
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        .skill-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .skill-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-0.75rem); /* CSS TRANSFORM (Hover Effect) */
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.15); /* Primary color shadow highlight */
+        }
+        
+        /* ---------------------------------------------------- */
+        /* 5. PROJECTS & CONTACT (FLEXBOX & FORM) */
+        /* ---------------------------------------------------- */
+        .projects-section {
+            background-color: var(--bg-color);
+        }
+
+        .projects-container {
+            display: flex; /* Flexbox */
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+        }
+
+        .project-card {
+            flex: 1 1 320px; 
+            background-color: var(--card-color);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            /* TRANSITION & TRANSFORM for interactivity */
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: rotateZ(0.5deg) scale(1.02); /* CSS TRANSFORM: Subtle tilt and lift */
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+        }
+        
+        .project-card h3 {
+            color: var(--secondary-color);
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            background-color: rgba(16, 185, 129, 0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #4a5568;
+            border-radius: 4px;
+            background-color: var(--card-color);
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 6. FOOTER (FLEXBOX) */
+        /* ---------------------------------------------------- */
+
+        footer {
+            display: flex; /* Flexbox */
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5vw;
+            background-color: #111827; /* Slightly darker than BG */
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* 7. MEDIA QUERIES (RESPONSIVE DESIGN) */
+        /* ---------------------------------------------------- */
+
+        /* Tablet Layout (min-width: 768px) */
+        @media (min-width: 768px) {
+            .hero-text h1 {
+                font-size: 4rem; /* Larger heading on tablet */
+            }
+            
+            /* HERO: Change to horizontal layout */
+            .hero-section {
+                flex-direction: row;
+                text-align: left;
+                padding: 12vh 8vw;
+                gap: 5rem;
+            }
+
+            .hero-text {
+                max-width: 50%;
+                padding-bottom: 0;
+            }
+
+            .hero-image-container {
+                max-width: 40%;
+            }
+        }
+        
+        /* Desktop Layout (min-width: 1200px) */
+        @media (min-width: 1200px) {
+            .hero-text h1 {
+                font-size: 5rem; /* Largest heading on desktop */
+            }
+        }
+    </style>
+    <!-- INTERNAL CSS ENDS HERE -->
+</head>
+<body>
+
+    <!-- HEADER: Uses Flexbox for alignment -->
+    <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO: Uses Flexbox, Animation, and Responsive Image -->
+    <section id="hero" class="hero-section">
+        <div class="hero-text">
+            <p><b>Hello, I'm Vikash rawat</b>👋</p>
+            <h1>I design and build <span class="animated-text">Digital Experiences</span></h1>
+            <p>A passionate developer specializing in building modern, responsive web applications using a blend of functional and aesthetic design principles.</p>
+            <a href="#projects" class="btn">View Featured Work</a>
+        </div>
+        <div class="hero-image-container">
+            <!-- Placeholder image with a dark theme style -->
+            <img src="myphoto.jpg" alt="Profile Avatar" class="profile-img">
+        </div>
+    </section>
+
+    <!-- ABOUT: Standard Section -->
+    <section id="about" class="about-section">
+        <h2>About Me</h2>
+        <div style="max-width: 700px; margin: 0 auto; text-align: center; color: var(--text-muted); font-size: 1.1rem;">
+            <p>My journey in web development is driven by a commitment to quality and a passion for continuous learning. I possess a strong foundation in both front-end and back-end technologies, allowing me to approach projects holistically. I place immense value on clean code structure, performance optimization, and creating intuitive user experiences.</p>
+            <p>This portfolio is an example of applying modern CSS techniques, specifically **Flexbox** for layout control, **CSS Grid** for complex sections, and a **Mobile-First** approach to responsiveness.</p>
+        </div>
+    </section>
+
+    <!-- SKILLS: Uses CSS Grid (Robust Auto-Fit) for structured layout -->
+    <section id="skills">
+        <h2>Core Expertise</h2>
+        <div class="skills-grid">
+            <div class="skill-card"><h3>Semantic HTML5</h3><p>Mastery of core HTML elements (`div`, `p`, `a`, `img`) and structural tags like `header`, `footer`, and `section` for accessibility.</p></div>
+            <div class="skill-card"><h3>Basic CSS Styling</h3><p>Applying styles using external, internal, and inline methods. Setting colors, backgrounds, and text properties.</p></div>
+            <div class="skill-card"><h3>The CSS Box Model</h3><p>Full understanding of how `padding`, `margin`, and `border` control the size and spacing of every element. </p></div>
+            <div class="skill-card"><h3>Core Selectors</h3><p>Proficiency in using Type, Class, and ID selectors, as well as understanding the concept of specificity in CSS.</p></div>
+            <div class="skill-card"><h3>Table & Form Structure</h3><p>Correctly building accessible data tables (`thead`, `tbody`) and structuring interactive forms (`input`, `label`) in HTML.</p></div>
+            <div class="skill-card"><h3>Intro to Layout</h3><p>Using basic CSS properties like `display`, `float`, and `position` to arrange elements before moving onto advanced layout systems.</p></div>
+        </div>
+    </section>
+
+    <!-- PROJECTS: Uses Flexbox for wrapping cards -->
+    <section id="projects" class="projects-section">
+        <h2>Featured Projects</h2>
+        <div class="projects-container">
+            
+            <!-- Project 1: HTML & CSS Focus -->
+            <div class="project-card">
+                <span class="project-tag">HTML & CSS Only</span>
+                <h3>Retro Arcade Website</h3>
+                <p>A static landing page built entirely with semantic HTML5 and advanced CSS features including custom animations, transitions, and detailed box shadows to emulate a vintage arcade feel.</p>
+                <a href="#" class="project-link btn" style="background-color: var(--secondary-color); color: var(--bg-color);">Case Study</a>
+            </div>
+
+            <!-- Project 2: HTML & CSS Focus -->
+            <div class="project-card">
+                <span class="project-tag">HTML & CSS Only</span>
+                <h3>Neumorphism Calculator UI</h3>
+                <p>A front-end UI for a calculator utilizing the Neumorphism design trend. Focus was placed on complex `box-shadow` techniques and responsive grid alignment.</p>
+                <a href="#" class="project-link btn">Case Study</a>
+            </div>
+            
+            <!-- Project 3: Full Stack Focus -->
+            <div class="project-card">
+                <span class="project-tag">Full Stack Development</span>
+                <h3>Task Management API</h3>
+                <p>A RESTful API built with Express and MongoDB, providing authentication and CRUD operations for user tasks. Focus on backend stability and security.</p>
+                <a href="#" class="project-link btn">Case Study</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT: Simple Form structure -->
+    <section id="contact" class="contact-section">
+        <h2>Get In Touch</h2>
+        <form class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+            <button type="submit" class="btn contact-btn">Send Secure Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER: Simple Flexbox for layout -->
+    <footer>
+        <p>&copy; 2024 Developed by [Your Name].</p>
+        <div class="social-links">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+</body>
+</html>
